@@ -1,6 +1,6 @@
 // Bump the release key whenever a cached asset changes.
 const prefix = 'estimador-ph:' + self.registration.scope + ':';
-const cacheName = prefix + '3';
+const cacheName = prefix + '4';
 const files = ['./index.html','./style.css','./app.mjs','./model.mjs','./storage.mjs',
   './manifest.json','./icon-192.png','./icon-512.png'];
 const urls = new Set(files.map(file=>new URL(file,self.registration.scope).href));
