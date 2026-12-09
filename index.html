@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>Estimador de pH</title>
+</head>
+<body>
+<header class="mast"><div class="wrap brand"><img src="./icon-192.png" alt="" width="44" height="44"><div><strong>Estimador de pH</strong><span>Colorimetría digital</span></div><span id="connection" class="connection"></span><button id="install" hidden>Instalar</button></div></header>
+<div class="wrap">
+<nav aria-label="Secciones">
+<a href="#medicion">Nueva medición</a><a href="#historial">Historial</a><a href="#modelo">Modelo vigente</a><a href="#admin">Administración</a>
+</nav>
+<p id="status" class="notice" role="status" hidden></p>
+<main>
+<section id="medicion">
+<div class="intro"><h1>Nueva medición</h1><p>Selecciona una región de la muestra para estimar su pH a partir del color.</p></div>
+<div class="grid">
+<article class="card">
+<h2>Imagen de la muestra</h2>
+<div class="actions"><label class="button primary">Cargar fotografía<input class="file" id="gallery" type="file" accept="image/*"></label><label class="button">Abrir cámara<input class="file" id="camera" type="file" accept="image/*" capture="environment"></label></div>
+<div id="workspace" class="workspace"><div id="placeholder"><span aria-hidden="true">⊞</span><p>La imagen se procesa en este dispositivo.</p></div><canvas id="preview" hidden aria-label="Vista previa de la muestra"></canvas></div>
+<fieldset id="roi" hidden><legend>Región de interés</legend><p>Arrastra sobre la imagen para dibujar un recuadro o ajusta sus coordenadas en píxeles.</p><div id="coordinates" class="fields"></div></fieldset>
+<label class="sample">Identificador de muestra<input id="sample" maxlength="120" placeholder="Ej. Muestra A-01"></label>
+</article>
+<article class="card result">
+<h2>Resultado del modelo</h2>
+<div class="reading"><output id="value">—</output><div><strong>pH estimado</strong><span id="category">Sin medición</span></div></div>
+<div class="axis"><div class="spectrum"><span id="marker" hidden></span></div><div class="ticks"><span>0 · Ácido</span><span>7 · Neutro</span><span>14 · Alcalino</span></div></div>
+<p id="prediction" class="prediction">Intervalo de predicción no disponible</p>
+<div id="intervalGraph" class="interval" hidden><div><span></span></div><p></p></div>
+<div class="color"><span id="swatch" role="img" aria-label="Color promedio sin calcular"></span><div><strong>Color promedio</strong><span id="count">Región sin seleccionar</span></div></div>
+<div class="rgb"><div><strong>R</strong><output id="rgb0">—</output></div><div><strong>G</strong><output id="rgb1">—</output></div><div><strong>B</strong><output id="rgb2">—</output></div></div>
+<ul id="warnings" class="warnings" hidden></ul>
+<button id="save" class="primary wide" disabled>Guardar medición</button>
+</article>
+</div>
+</section>
+<section id="historial" hidden>
+<div class="intro"><h1>Historial de resultados</h1><p>Consulta las mediciones guardadas en este dispositivo.</p></div>
+<article class="card"><div class="toolbar"><h2>Mediciones guardadas</h2><button id="exportCSV">Exportar CSV</button></div><div id="records"></div></article>
+</section>
+<section id="modelo" hidden>
+<div class="intro"><h1>Modelo vigente</h1><p>Consulta la ecuación y los parámetros de la calibración activa.</p></div>
+<article class="card" id="modelInfo"></article>
+</section>
+<section id="admin" hidden>
+<div class="intro"><h1>Administración y calibración</h1><p>Gestiona el modelo y el acceso local a la configuración.</p></div>
+<article class="card" id="authCard"><h2 id="authTitle"></h2><form id="authForm"><label>Contraseña<input id="password" type="password" required></label><label id="confirmLabel" hidden>Repetir contraseña<input id="confirmPassword" type="password" autocomplete="new-password"></label><button class="primary">Continuar</button></form></article>
+<div id="adminContent" hidden>
+<article class="card">
+<div class="toolbar"><h2>Configuración del modelo</h2><button id="lock">Cerrar sesión</button></div>
+<form id="settings">
+<fieldset><legend>Coeficientes</legend><div id="coefficients" class="fields"></div><p id="equationPreview" class="formula"></p></fieldset>
+<fieldset><legend>Intervalo de predicción al 95 %</legend><p>Orden de la matriz: intercepto, R, G, B. Deja estos campos vacíos para desactivar el intervalo.</p><div id="statistics" class="fields"></div><div id="matrix"></div><label class="check"><input type="checkbox" id="newFit"> Confirmo que los parámetros de incertidumbre corresponden a los coeficientes editados.</label></fieldset>
+<fieldset><legend>Dominio de calibración RGB</legend><p>Deja los seis campos vacíos si el dominio aún no se conoce.</p><div id="domain" class="fields"></div></fieldset>
+<fieldset><legend>Control de exposición</legend><div id="quality" class="fields"></div></fieldset>
+<label>Observaciones<textarea id="notes" maxlength="2000" rows="3"></textarea></label>
+<div class="actions"><button class="primary">Guardar nueva versión</button><button id="restore" type="button">Restaurar modelo original</button><button id="exportJSON" type="button">Exportar modelo vigente</button><label class="button">Importar JSON<input class="file" id="importJSON" type="file" accept=".json,application/json"></label></div>
+</form></article>
+<article class="card spaced"><h2>Cambiar contraseña</h2><form id="changePassword"><div class="fields"><label>Actual<input id="oldPassword" type="password" required autocomplete="current-password"></label><label>Nueva<input id="newPassword" type="password" required minlength="10" autocomplete="new-password"></label><label>Repetir nueva<input id="repeatPassword" type="password" required autocomplete="new-password"></label></div><button>Guardar contraseña</button></form></article>
+<article class="card spaced"><h2>Historial del modelo</h2><div id="versions"></div></article>
+</div>
+</section>
+</main>
+<footer><span>Uso experimental · Pendiente de validación independiente</span><span id="offline"></span></footer>
+</div>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
