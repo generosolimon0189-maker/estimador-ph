@@ -40,7 +40,6 @@ function numbers(container,fields) {
   }
 }
 
-numbers($('coordinates'),[['x','X'],['y','Y'],['w','Ancho'],['h','Alto']]);
 numbers($('coefficients'),['Intercepto',...channels].map((s,i)=>['c'+i,s]));
 numbers($('statistics'),[['residual','Varianza residual'],['df','Grados de libertad'],['t','t crítico bilateral']]);
 numbers($('domain'),channels.flatMap((s,i)=>[['min'+i,s+' mínimo'],['max'+i,s+' máximo']]));
@@ -52,11 +51,6 @@ matrix.className='matrix';
 numbers(matrix,covIds.flatMap((row,i)=>row.map((id,j)=>[id,vars[i]+' × '+vars[j]])));
 $('matrix').append(matrix);
 
-function syncROI() {
-  for (const [key,v] of Object.entries(roi)) $(key).value=v;
-  $('x').max=image.width-roi.w; $('y').max=image.height-roi.h;
-  $('w').max=image.width-roi.x; $('h').max=image.height-roi.y;
-}
 function paint() {
   const sx=view.width/image.width, sy=view.height/image.height;
   const {x,y,w,h}=roi;
@@ -154,15 +148,10 @@ async function openImage(input) {
   roi={x:Math.floor(image.width/4),y:Math.floor(image.height/4),
     w:Math.max(1,Math.round(image.width/2)),h:Math.max(1,Math.round(image.height/2))};
   $('placeholder').hidden=true; view.hidden=false; $('roi').hidden=false;
-  notice(); syncROI(); paint(); process();
+  notice(); paint(); process();
 }
 for (const id of ['gallery','camera']) handle($(id),'change',()=>openImage($(id)));
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
-$('coordinates').addEventListener('change',e=>{
-  const id=e.target.id, v=e.target.valueAsNumber;
-  if (Number.isFinite(v)) roi[id]=Math.round(clamp(v,['x','y'].includes(id)?0:1,Number(e.target.max)));
-  notice(); syncROI(); paint(); process();
-});
 let anchor=null;
 function pointer(e) {
   const b=view.getBoundingClientRect();
@@ -180,7 +169,7 @@ function drag(e) {
   const [a,b]=anchor, [c,d]=pointer(e);
   roi={x:Math.min(a,c,image.width-1),y:Math.min(b,d,image.height-1),
     w:Math.max(1,Math.abs(a-c)),h:Math.max(1,Math.abs(b-d))};
-  syncROI(); paint();
+  paint();
 }
 view.addEventListener('pointermove',drag);
 for (const event of ['pointerup','pointercancel','lostpointercapture']) view.addEventListener(event,e=>{

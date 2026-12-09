@@ -20,13 +20,13 @@
 <p id="status" class="notice" role="status" hidden></p>
 <main>
 <section id="medicion">
-<div class="intro"><h1>Nueva medición</h1><p>Selecciona una región de la muestra para estimar su pH a partir del color.</p></div>
+<div class="intro"><p>Selecciona una región de la muestra para estimar su pH a partir del color.</p></div>
 <div class="grid">
 <article class="card">
 <h2>Imagen de la muestra</h2>
 <div class="actions"><label class="button primary">Cargar fotografía<input class="file" id="gallery" type="file" accept="image/*"></label><label class="button">Abrir cámara<input class="file" id="camera" type="file" accept="image/*" capture="environment"></label></div>
 <div id="workspace" class="workspace"><div id="placeholder"><span aria-hidden="true">⊞</span><p>La imagen se procesa en este dispositivo.</p></div><canvas id="preview" hidden aria-label="Vista previa de la muestra"></canvas></div>
-<fieldset id="roi" hidden><legend>Región de interés</legend><p>Arrastra sobre la imagen para dibujar un recuadro o ajusta sus coordenadas en píxeles.</p><div id="coordinates" class="fields"></div></fieldset>
+<fieldset id="roi" hidden><legend>Región de interés</legend><p>Arrastra sobre la imagen para dibujar el recuadro.</p></fieldset>
 <label class="sample">Identificador de muestra<input id="sample" maxlength="120" placeholder="Ej. Muestra A-01"></label>
 </article>
 <article class="card result">
