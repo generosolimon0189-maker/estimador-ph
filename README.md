@@ -1,2 +1,2 @@
-# estimador-pj
+# estimador-ph
 Aplicación medidor de pH
